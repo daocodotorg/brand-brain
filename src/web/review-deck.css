@@ -1,0 +1,193 @@
+.rv-deck {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 0 clamp(16px, 4vw, 36px) 40px;
+}
+.rv-deck-head,
+.rv-deck-head a,
+.rv-deck-head nav,
+.rv-deck-head button {
+  display: flex;
+  align-items: center;
+}
+.rv-deck-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 16px 0;
+  margin-bottom: clamp(12px, 4vh, 40px);
+  gap: 18px;
+  background: var(--paper);
+}
+.rv-deck-head a {
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 550;
+  min-height: 40px;
+}
+.rv-deck-head h1 {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.rv-deck-head nav {
+  gap: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rv-deck-head button {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--soft);
+}
+.rv-deck-head button:enabled:hover {
+  background: light-dark(#eeecff, #302c50);
+  color: var(--accent);
+}
+/* A card on its way out must not widen the page. */
+#root:has(> .rv-deck) {
+  overflow-x: clip;
+}
+.rv-deck-stage {
+  --swipe-tone: #1d7044;
+  position: relative;
+}
+.rv-deck-stage[data-swipe='left'] {
+  --swipe-tone: light-dark(#875313, #ffd08d);
+}
+.rv-deck-stage[data-blocked] {
+  --swipe-tone: #555866;
+}
+.rv-deck-card {
+  position: relative;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow);
+  touch-action: pan-y pinch-zoom;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease-out,
+    box-shadow 160ms ease-out;
+}
+.rv-deck-stage[data-swipe] .rv-deck-card {
+  transform: translateX(var(--swipe-x, 0px)) rotate(calc(var(--swipe-x, 0px) / 1px * 0.018deg));
+  transition: box-shadow 160ms ease-out;
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rv-deck-stage[data-armed] .rv-deck-card {
+  box-shadow:
+    0 0 0 2px var(--swipe-tone),
+    0 16px 44px #17132d1f;
+}
+.rv-deck-stage[data-leaving] .rv-deck-card {
+  transform: translateX(100vw) rotate(8deg);
+  opacity: 0;
+}
+/* Fixed, because a long review can be taller than the screen. */
+.rv-swipe-badge {
+  position: fixed;
+  z-index: 3;
+  top: 30%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 2px solid var(--swipe-tone);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--swipe-tone);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: calc(var(--swipe-progress, 0) * 1.6);
+  transform: translateX(-50%) scale(calc(0.88 + var(--swipe-progress, 0) * 0.12));
+  transition:
+    background 120ms ease-out,
+    color 120ms ease-out;
+}
+.rv-deck-stage[data-armed] .rv-swipe-badge {
+  background: var(--swipe-tone);
+  color: white;
+}
+.rv-deck-saving {
+  position: absolute;
+  top: 48px;
+  inset-inline: 0;
+  text-align: center;
+}
+.rv-deck .rv-copy,
+.rv-deck .rv-decide,
+.rv-deck .rd-top,
+.rv-deck .rd-edit {
+  max-width: none;
+}
+.rv-deck .rv-detail.rd {
+  padding: 0;
+}
+.rv-deck .rd:has(.rd-bar) {
+  min-height: calc(100dvh - 245px);
+}
+.rv-deck .rv-detail h2 {
+  font-size: clamp(22px, 3vw, 28px);
+}
+.rv-deck-hint {
+  text-align: center;
+  font-size: 13px;
+  padding: 20px 0;
+}
+@media (hover: none) {
+  .rv-deck-keys {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-deck-card,
+  .rv-swipe-badge {
+    transition: none;
+  }
+  .rv-deck-stage[data-swipe] .rv-deck-card {
+    transform: translateX(var(--swipe-x, 0px));
+  }
+  .rv-deck-stage[data-leaving] .rv-deck-card {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rv-deck-card {
+    animation: rv-arrive 160ms ease-out;
+  }
+  @keyframes rv-arrive {
+    from {
+      opacity: 0.5;
+      transform: translateY(5px);
+    }
+  }
+}
+@media (max-width: 500px) {
+  .rv-deck-head {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .rv-deck-head h1 {
+    order: 3;
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,33 @@
+.work-measurements {
+  padding-top: 14px;
+}
+.work-measurements > .work-actions {
+  justify-content: space-between;
+}
+.work-measurements .work-compose {
+  margin-top: 12px;
+}
+.work-measurements .work-measure-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.work-measurements .work-compose details {
+  margin: 0;
+}
+.work-measurements details .work-measure-fields {
+  margin-bottom: 12px;
+}
+.work-measurement + .work-measurement {
+  margin-top: 14px;
+}
+.work-measurement small {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+@container (max-width: 430px) {
+  .work-measurements .work-measure-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

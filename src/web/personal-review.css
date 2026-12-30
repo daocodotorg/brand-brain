@@ -1,0 +1,13 @@
+.personal-review .personal-reason {
+  margin-bottom: 12px;
+}
+.personal-review .personal-reason input {
+  width: 100%;
+}
+.personal-review [role='alert'] {
+  color: var(--danger);
+}
+.personal-review .row {
+  justify-content: flex-end;
+  margin-block: 10px 20px;
+}

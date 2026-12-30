@@ -1,0 +1,401 @@
+/* Inline review and decision controls */
+.reviews .rv-detail.rd {
+  gap: 18px;
+  padding: 4px 0 24px;
+}
+.reviews .rd-status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.reviews .rd h2 {
+  margin-top: 6px;
+  font-size: 22px;
+}
+.reviews .rd .rd-reason {
+  margin-top: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.rd-reason strong {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--muted);
+  margin-inline-end: 4px;
+}
+.reviews .rd h3 {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.reviews .rd .rv-meta {
+  gap: 2px 12px;
+  margin-top: 6px;
+}
+.rd-measure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  max-width: 480px;
+}
+.rd-measure input {
+  flex: 1 1 210px;
+}
+.rd-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.rd-progress strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+.rd-progress progress {
+  width: 76px;
+  height: 7px;
+  border-radius: 6px;
+  border: 0;
+  overflow: hidden;
+  appearance: none;
+  background: light-dark(#e8e7f6, #28293a);
+  accent-color: var(--accent);
+}
+.rd-progress progress::-webkit-progress-bar {
+  background: light-dark(#e8e7f6, #28293a);
+}
+.rd-progress progress::-webkit-progress-value {
+  background: var(--solid);
+}
+.reviews .rd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 620px;
+  min-height: 32px;
+  margin-bottom: 4px;
+}
+.reviews .rd-top h3 {
+  margin: 0;
+}
+.reviews .rd-top .mr-link {
+  align-self: stretch;
+  white-space: nowrap;
+}
+.reviews .rd-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.reviews .rd-info button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.reviews .rd-info button:is(:hover, [aria-expanded='true']) {
+  background: var(--soft);
+  color: var(--accent);
+}
+.reviews .rd-info-text {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 4px);
+  left: 0;
+  width: max-content;
+  max-width: min(280px, 72vw);
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.reviews .rd-info-text[hidden] {
+  display: none;
+}
+.reviews .rd .rv-copy {
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.reviews .rd :is(.rd-note, .rv-log, .rv-revision) .rv-copy {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.reviews .rd .rv-facts {
+  gap: 2px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.reviews .rd .rv-warning {
+  padding: 10px 12px;
+  border: 0;
+  font-size: 14px;
+}
+.reviews .rd .btn {
+  min-height: 32px;
+  font-size: 13px;
+  padding: 5px 11px;
+}
+.reviews .rd .rd-quiet {
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+.reviews .rd .rd-quiet:not(:disabled):hover {
+  color: var(--ink);
+}
+.reviews .rd .rd-edit-start {
+  margin-right: -11px;
+  color: var(--accent);
+}
+.reviews .rd .rv-actions {
+  gap: 8px;
+  margin-top: 10px;
+}
+.reviews .rd .rv-decide {
+  max-width: 620px;
+  padding: 0;
+}
+.reviews .rd .rv-decide p {
+  margin: 0;
+  font-size: 13px;
+}
+.reviews .rd .rv-decide label {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+.reviews .rd .rv-decide .rv-error {
+  margin-top: 5px;
+}
+/* Keep the same glass tray on a review page and inside its swipe card. */
+.reviews .rd:has(.rd-bar) {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 225px);
+}
+.reviews .rd .rd-bar {
+  position: sticky;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 1;
+  margin-top: auto;
+  max-width: 100%;
+  padding-top: 8px;
+  pointer-events: none;
+  text-align: center;
+}
+.reviews .rd .rd-bar > * {
+  pointer-events: auto;
+}
+.reviews .rd .rd-bar:has(textarea) {
+  position: static;
+  text-align: left;
+}
+.reviews .rd .rd-glass {
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  margin: 6px auto 0;
+  gap: 6px;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 4px 16px light-dark(#1515221e, #0004);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .reviews .rd .rd-glass {
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+  }
+}
+.reviews .rd .rd-glass .btn {
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.reviews .rd .rd-glass .btn:not(.primary) {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+/* Keep the keyboard indicator inside the tray, clear of adjacent actions. */
+.reviews .rd .rd-glass .btn:focus-visible {
+  outline-offset: -2px;
+}
+.reviews .rd .rd-glass .btn.primary:focus-visible {
+  outline-color: white;
+  outline-offset: -4px;
+}
+@media (hover: hover) {
+  .reviews .rd .rd-glass .btn:enabled:not(.primary):hover {
+    background: light-dark(#eeecff, #302c50);
+    color: var(--accent);
+  }
+  .reviews .rd .rd-glass .btn.rd-decline:enabled:hover {
+    background: light-dark(#ffeff1, #41242c);
+    color: var(--danger);
+  }
+}
+@container (max-width: 470px) {
+  .reviews .rd .rd-glass .btn {
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+  .reviews .rd .rd-glass .btn:not(.primary):has(svg) {
+    width: 44px;
+    padding-inline: 0;
+  }
+  .rd-glass .btn:not(.primary) span {
+    display: none;
+  }
+  .rd-glass .btn:not(.primary) svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+@container (max-width: 280px) {
+  .rd-glass .btn.primary svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .reviews .rd .rd-glass {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.reviews .rd .rv-more summary {
+  font-size: 13px;
+  color: var(--muted);
+}
+.reviews .rd .rv-revision {
+  padding: 8px 0 12px;
+}
+.reviews .rd .rv-revision .rv-facts {
+  margin-top: 8px;
+}
+
+/* Editing happens where the text was. */
+.reviews .rd-edit {
+  max-width: 620px;
+}
+.reviews .rd-edit textarea {
+  display: block;
+  width: 100%;
+  min-height: 9rem;
+  /* Grows with the text where supported; elsewhere it can be dragged. */
+  field-sizing: content;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+.reviews .rd-edit textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 0;
+}
+.reviews .rd-edit textarea[hidden] {
+  display: none;
+}
+.reviews .rd-edit .md-bar {
+  margin-bottom: 4px;
+}
+.reviews .rd-edit .md-preview.bb-copy {
+  min-height: 9rem;
+  max-height: none;
+  padding: 10px 12px;
+}
+.reviews .rd-edit > .rv-warning {
+  margin-bottom: 8px;
+}
+.reviews .rd-conflict {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reviews .rd .record-body :is(ul, ol) {
+  padding-inline-start: 1.35em;
+  list-style: disc;
+}
+.reviews .rd .record-body ol {
+  list-style: decimal;
+}
+@media (max-width: 860px) {
+  .reviews .rv-detail.rd {
+    padding: 0 0 20px;
+  }
+  .reviews .rd .btn {
+    min-height: 42px;
+  }
+  .reviews .rd-info button {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (max-width: 520px) {
+  .reviews .rd .rv-facts > div {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .reviews .rd .rv-decide .rv-actions .btn {
+    flex: 0 1 auto;
+  }
+}
+.reviews .rv-revision .row label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+.reviews .rv-revision .row strong {
+  font-weight: 520;
+  font-size: 13px;
+}
+.reviews .rv-revision .row select {
+  width: auto;
+  margin: 0;
+  font-size: 13px;
+}
+
+.reviews .rd .rd-glass .btn.rd-schedule {
+  background: color-mix(in srgb, var(--brand) 10%, var(--paper));
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .reviews .rd .rd-glass .btn.rd-schedule:enabled:hover {
+    background: color-mix(in srgb, var(--brand) 18%, var(--paper));
+  }
+}
+/* Keep feedback clear of decisions, including while navigating from Compose. */
+body:has(.reviews .rd-bar) .toast {
+  top: max(16px, env(safe-area-inset-top));
+  bottom: auto;
+}

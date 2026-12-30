@@ -1,0 +1,13 @@
+.cache
+.env*
+.git
+.github
+dist
+node_modules
+tests
+docs
+deploy
+scripts
+convex
+*.log
+*.bak

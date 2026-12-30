@@ -1,0 +1,133 @@
+services:
+  credentials:
+    image: node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+    network_mode: none
+    volumes:
+      - db-credentials:/db
+      - s3-credentials:/s3
+    # Each service gets its own credentials. Group 32000 also permits the
+    # app and its backup command (run under the operator's UID) to read them.
+    command:
+      - node
+      - -e
+      - |
+        const fs = require('node:fs')
+        const { randomBytes } = require('node:crypto')
+        function provision(path, bytes) {
+          if (!fs.existsSync(path)) {
+            fs.writeFileSync(path + '.tmp', randomBytes(bytes).toString('hex'), { mode: 0o440 })
+            fs.chownSync(path + '.tmp', 0, 32000)
+            fs.renameSync(path + '.tmp', path)
+          }
+          if (fs.statSync(path).size !== bytes * 2) throw Error('Invalid credential file ' + path)
+        }
+        provision('/db/password', 32)
+        provision('/s3/access_key', 10)
+        provision('/s3/secret_key', 20)
+
+  db:
+    restart: unless-stopped
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
+    networks: [backend]
+    environment:
+      POSTGRES_DB: brain
+      POSTGRES_USER: brain
+      POSTGRES_PASSWORD_FILE: /run/secrets/password
+    volumes:
+      - database:/var/lib/postgresql/data
+      - db-credentials:/run/secrets:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "brain", "-d", "brain"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  storage:
+    restart: unless-stopped
+    image: pgsty/silo:RELEASE.2026-12-26T00-00-00Z@sha256:4689ceceda2aa0fd266c3c25036442a5c3af47abff78598a29c6df567c0942b8
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
+    networks: [backend]
+    command: ["server", "/data"]
+    environment:
+      MINIO_BROWSER: "off"
+      MINIO_ROOT_USER_FILE: /run/secrets/access_key
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/secret_key
+    volumes:
+      - objects:/data
+      - s3-credentials:/run/secrets:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  app:
+    restart: unless-stopped
+    build:
+      context: .
+      target: postgres
+      args:
+        BRAIN_REVISION: ${BRAIN_REVISION:-local}
+    # Always build or use this project's local app. Never pull a similarly
+    # named application from a registry when the local image is missing.
+    pull_policy: never
+    init: true
+    group_add: ["32000"]
+    depends_on:
+      db:
+        condition: service_healthy
+      storage:
+        condition: service_healthy
+    networks: [default, backend]
+    ports:
+      - "127.0.0.1:${BRAIN_PORT:-3489}:3000"
+    environment:
+      PORT: "3000"
+      BRAIN_PAUSED_AGENT_BRANDS: ${BRAIN_PAUSED_AGENT_BRANDS:-}
+      BRAIN_AGENT_LIMIT_SCALE: ${BRAIN_AGENT_LIMIT_SCALE:-1}
+      BRAIN_STORAGE_GIB: ${BRAIN_STORAGE_GIB:-}
+      BRAIN_HOSTED_URL: ${BRAIN_HOSTED_URL:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      X_CLIENT_ID: ${X_CLIENT_ID:-}
+      X_CLIENT_SECRET: ${X_CLIENT_SECRET:-}
+      SMTP_URL: ${SMTP_URL:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      S3_ENDPOINT: http://storage:9000
+      S3_BUCKET: brain
+    volumes:
+      - db-credentials:/run/db:ro
+      - s3-credentials:/run/s3:ro
+    entrypoint:
+      - sh
+      - -ec
+      - |
+        DATABASE_URL="postgresql://brain:$$(cat /run/db/password)@db:5432/brain"
+        S3_ACCESS_KEY_ID="$$(cat /run/s3/access_key)"
+        S3_SECRET_ACCESS_KEY="$$(cat /run/s3/secret_key)"
+        export DATABASE_URL S3_ACCESS_KEY_ID S3_SECRET_ACCESS_KEY
+        exec "$$@"
+      - brain
+    command: ["bun", "run", "start"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+networks:
+  backend:
+    internal: true
+
+volumes:
+  database:
+  objects:
+  db-credentials:
+  s3-credentials:

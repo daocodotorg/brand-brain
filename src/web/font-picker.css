@@ -1,0 +1,68 @@
+.font-field {
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+.bb-form .font-field input[hidden] {
+  display: none;
+}
+.font-trigger,
+.font-picker button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 1rem;
+  text-align: left;
+  font-weight: 400;
+}
+.font-trigger {
+  margin-top: 5px;
+  background: var(--soft);
+  min-height: 42px;
+}
+.font-trigger span,
+.font-picker button span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.font-picker {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  padding: 6px;
+  border-radius: 13px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow:
+    0 5px 30px #17132d22,
+    0 1px 4px #17132d14;
+}
+.font-picker button:hover,
+.font-picker button:focus-visible,
+.font-trigger:hover {
+  background: light-dark(#f0f0f7, #28293a);
+}
+.bb .font-picker button:focus-visible {
+  outline-offset: -2px;
+}
+.font-picker button[aria-checked='true'] {
+  background: light-dark(#eeebff, #302c50);
+  color: light-dark(#4236b3, #b9afff);
+}
+.font-picker .font-upload {
+  position: sticky;
+  bottom: -6px;
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 550;
+  background: var(--paper);
+  padding-block: 12px;
+}

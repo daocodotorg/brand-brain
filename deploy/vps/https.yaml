@@ -1,0 +1,29 @@
+# Set BRAIN_DOMAIN and use with the root compose.yaml. See “Host over HTTPS” in README.md.
+services:
+  app:
+    environment:
+      PUBLIC_ORIGIN: "https://${BRAIN_DOMAIN:?Set BRAIN_DOMAIN to your DNS hostname}"
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    command:
+      - caddy
+      - reverse-proxy
+      - --from
+      - "https://${BRAIN_DOMAIN:?Set BRAIN_DOMAIN to your DNS hostname}"
+      - --to
+      - http://app:3000
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

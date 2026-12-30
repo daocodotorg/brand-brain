@@ -1,0 +1,128 @@
+.set-agent-actions .btn.perm-open {
+  color: var(--accent);
+  background: var(--soft);
+  font-weight: 550;
+}
+.set-agent-actions .btn.perm-open:is(:hover, [aria-expanded='true']):not(:disabled) {
+  background: color-mix(in srgb, var(--brand) 15%, var(--paper));
+}
+.set-agent-actions:has(.perm-open) a:not(:hover) {
+  background: transparent;
+  color: var(--ink);
+}
+.agent-permissions.set-form {
+  margin: 12px 0;
+  padding: 18px;
+  background: var(--soft);
+  border-radius: 14px;
+  container-type: inline-size;
+}
+.agent-permissions > fieldset,
+.agent-permissions .perm-custom[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.agent-permissions .perm-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(158px, 42%);
+  align-items: end;
+  gap: 10px;
+}
+.agent-permissions :is(.perm-row, .perm-name) :is(input, select) {
+  margin-top: 4px;
+  width: 100%;
+  min-width: 0;
+  background-color: var(--paper);
+}
+.agent-permissions .perm-row > span {
+  align-self: center;
+}
+.agent-permissions strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.agent-permissions small {
+  display: block;
+  line-height: 1.5;
+}
+.agent-permissions .perm-help {
+  margin-top: -5px;
+}
+.agent-permissions .perm-custom summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 550;
+  padding-block: 4px;
+}
+.agent-permissions .perm-custom[open] summary {
+  margin-bottom: 8px;
+}
+.agent-permissions .set-checks + small {
+  margin-top: 6px;
+}
+.agent-permissions .perm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+@container (max-width: 420px) {
+  .agent-permissions .perm-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 270px) {
+  .agent-permissions .perm-footer .btn {
+    width: 100%;
+  }
+}
+
+@container (max-width: 540px) {
+  .set-agent-actions:has(.perm-open) {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .set-agent-actions:has(.perm-open) small {
+    order: 0;
+  }
+  .set-agent-actions:has(.perm-open) .btn {
+    font-size: 12px;
+    padding-inline: 6px;
+    min-width: 0;
+  }
+}
+
+.set-agent-actions .btn.rotate-token {
+  margin-inline-start: auto;
+  color: var(--ink);
+}
+.set-agent-actions .btn.rotate-token:hover:not(:disabled) {
+  background: var(--soft);
+}
+.set-agent-actions .rotate-token + .danger {
+  margin-inline-start: 0;
+}
+.set-agent-expiry {
+  display: block;
+  margin: 6px 0 12px;
+}
+@container (max-width: 600px) {
+  .set-agent-actions:has(.rotate-token) {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .set-agent-actions .btn.rotate-token {
+    margin-inline-start: 0;
+    justify-self: start;
+  }
+  .set-agent-actions .rotate-token + .danger {
+    justify-self: end;
+  }
+}

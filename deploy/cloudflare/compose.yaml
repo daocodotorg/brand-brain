@@ -1,0 +1,17 @@
+services:
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    restart: unless-stopped
+    user: "${CONNECTOR_USER:?Run deploy/cloudflare/launch.mjs}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      app:
+        condition: service_healthy
+    secrets: [tunnel_token]
+    command: ["tunnel", "--no-autoupdate", "run", "--token-file", "/run/secrets/tunnel_token"]
+
+secrets:
+  tunnel_token:
+    file: "${CONNECTOR_TOKEN_FILE:?Run deploy/cloudflare/launch.mjs}"

@@ -1,0 +1,39 @@
+.action-confirm {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(20px, 5vw, 26px);
+  border: 0;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 64px #09091f33;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.action-confirm h2 {
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+}
+.action-confirm p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.action-confirm .row {
+  margin-top: 24px;
+  justify-content: flex-end;
+}
+.action-confirm .btn {
+  min-height: 40px;
+  padding-inline: 16px;
+}
+.action-confirm .destructive {
+  background: #bd3046;
+  border-color: transparent;
+  color: white;
+}
+.action-confirm .destructive:hover {
+  background: #a42539;
+}

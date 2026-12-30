@@ -1,0 +1,126 @@
+:root {
+  color-scheme: light dark;
+  background: light-dark(#fbfbfc, #17171f);
+  color: light-dark(#191923, #f4f4fb);
+  --copy: light-dark(#50536a, #c9cbda);
+  --accent: light-dark(#5041c8, #b9b1ff);
+  font:
+    1.0625rem/1.62 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0 auto;
+  width: min(1080px, 89%);
+  padding-bottom: 4rem;
+  overflow-wrap: anywhere;
+}
+header,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem clamp(1rem, 3vw, 2.25rem);
+}
+header {
+  justify-content: space-between;
+  padding: 1.6rem 0;
+}
+img {
+  display: block;
+}
+a {
+  color: var(--accent);
+  font-weight: 570;
+  text-underline-offset: 0.18em;
+}
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+nav a,
+header > a {
+  color: var(--copy);
+  text-decoration: none;
+  font-size: 0.915rem;
+}
+nav [aria-current],
+nav a:hover {
+  color: var(--accent);
+}
+main,
+footer {
+  max-width: 41rem;
+  margin-inline: auto;
+}
+main {
+  padding-block: clamp(1.5rem, 6vw, 4rem) 2rem;
+}
+h1,
+h2 {
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+h1 {
+  font:
+    400 clamp(2.45rem, 5.8vw, 4.1rem)/1.03 Georgia,
+    serif;
+  margin: 0.5rem 0 1.3rem;
+}
+h2 {
+  font-size: 1.3rem;
+  margin: 2.1em 0 0.65em;
+}
+p,
+li {
+  color: var(--copy);
+}
+p {
+  margin: 0.6em 0;
+}
+ol {
+  padding-inline-start: 1.4rem;
+}
+li {
+  padding-left: 0.35em;
+  margin-bottom: 0.65em;
+}
+li::marker {
+  font-weight: 650;
+  color: var(--accent);
+}
+strong {
+  color: light-dark(#222334, #f6f6ff);
+}
+aside {
+  background: light-dark(#efeffc, #252439);
+  border-radius: 1.1rem;
+  padding: 1.25rem;
+  margin: 1.6rem 0;
+}
+aside p {
+  margin: 0;
+}
+aside p + p {
+  margin-top: 0.65rem;
+}
+small {
+  color: var(--accent);
+  font-weight: 620;
+}
+footer {
+  font-size: 0.94rem;
+}
+@media (max-width: 620px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+  nav {
+    gap: 0.4rem 1rem;
+  }
+  nav a {
+    font-size: 0.85rem;
+  }
+}

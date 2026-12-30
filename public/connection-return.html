@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Check your connection · Daoco</title>
+    <script>
+      // An old dashboard sign-in can return here with a code. Discard it before loading any assets.
+      history.replaceState(null, '', location.pathname)
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        color: light-dark(#212135, #eeeef8);
+        background: light-dark(#fbfbfc, #191923);
+        font:
+          1.0625rem/1.6 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 55ch;
+        margin: 0 auto;
+        padding: clamp(2rem, 9vh, 6rem) 1rem;
+      }
+      h1 {
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+        margin: 1.25em 0 0.45em;
+      }
+      a {
+        color: light-dark(#5140cc, #bcb5ff);
+        text-underline-offset: 0.2em;
+      }
+      a:first-of-type {
+        display: inline-block;
+        background: #5140cc;
+        color: white;
+        padding: 0.625rem 1rem;
+        border-radius: 0.625rem;
+        text-decoration: none;
+        margin: 0.5rem 1rem 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/daoco.svg" width="135" alt="Daoco" />
+      <h1>Check your connection</h1>
+      <p>
+        This link came from the previous Daoco dashboard. Brand Brain can’t finish that sign-in or confirm
+        whether a provider connected.
+      </p>
+      <p>
+        If the original tab is still open, return there and check the account and brand before trying again.
+      </p>
+      <p>
+        For account access, open your workspace and choose <strong>Settings → Account</strong>.
+      </p>
+      <a href="/">Open Brand Brain</a>
+      <a href="https://daoco.org/contact" rel="noreferrer">Contact support</a>
+    </main>
+  </body>
+</html>

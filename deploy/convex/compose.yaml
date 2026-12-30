@@ -1,0 +1,89 @@
+# Run with bun run scripts/convex-selfhost.mjs. Only the web port is published.
+services:
+  backend:
+    image: ghcr.io/convex/convex-backend@sha256:3556a7d15dfd037b0c82c2dba3f4d7103eb800a1d11de4112a5460f336f8a06b
+    stop_signal: SIGINT
+    stop_grace_period: 30s
+    restart: unless-stopped
+    networks: [private]
+    volumes: [state:/convex/data]
+    environment:
+      CONVEX_CLOUD_ORIGIN: http://backend:3210
+      CONVEX_SITE_ORIGIN: http://backend:3211
+      DISABLE_BEACON: 'true'
+      DISABLE_METRICS_ENDPOINT: 'true'
+      REDACT_LOGS_TO_CLIENT: 'true'
+      DOCUMENT_RETENTION_DELAY: '172800'
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://localhost:3210/version']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  web:
+    build: ../..
+    image: ${COMPOSE_PROJECT_NAME}-web
+    restart: unless-stopped
+    networks: [private, default]
+    read_only: true
+    init: true
+    tmpfs: ['/tmp:mode=1777,nosuid,nodev,size=32m']
+    ports: ['127.0.0.1:${LOCAL_PORT}:3000']
+    depends_on:
+      backend: { condition: service_healthy }
+    environment:
+      BRAIN_CONVEX_SELF_HOSTED: '1'
+      CONVEX_SITE_URL: http://backend:3211
+      BRAIN_GATEWAY: ${LOCAL_GATEWAY:?Missing local gateway}
+      BETTER_AUTH_SECRET: ${LOCAL_AUTH_SECRET:?Missing local session key}
+      PUBLIC_ORIGIN: ${LOCAL_ORIGIN:?Set the web origin}
+      BRAIN_LOCAL_INBOX: ${LOCAL_INBOX:-0}
+      RESEND_API_KEY: ${LOCAL_RESEND_API_KEY:-}
+      BRAIN_FROM: ${LOCAL_FROM:-}
+      GOOGLE_CLIENT_ID: ${LOCAL_GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${LOCAL_GOOGLE_CLIENT_SECRET:-}
+      X_CLIENT_ID: ${LOCAL_X_CLIENT_ID:-}
+      X_CLIENT_SECRET: ${LOCAL_X_CLIENT_SECRET:-}
+    command: ['node', '--import', 'tsx', 'scripts/convex-selfhost-web.ts']
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'fetch("http://127.0.0.1:3000/health").then(r=>process.exit(r.ok?0:1))']
+      interval: 4s
+      timeout: 3s
+      retries: 15
+
+  # Ephemeral local CLI. Only this service reads the Convex source directory.
+  admin:
+    profiles: [tools]
+    image: ${COMPOSE_PROJECT_NAME}-web
+    pull_policy: never
+    user: '0:0'
+    networks: [private]
+    volumes: ['../../convex:/app/convex:ro']
+    environment:
+      CONVEX_SELF_HOSTED_URL: http://backend:3210
+      BRAIN_GATEWAY: ${LOCAL_GATEWAY:?Missing local gateway}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        read -r CONVEX_SELF_HOSTED_ADMIN_KEY
+        test -n "$$CONVEX_SELF_HOSTED_ADMIN_KEY"
+        export CONVEX_SELF_HOSTED_ADMIN_KEY
+        cli() { node node_modules/convex/bin/main.js "$$@"; }
+        if [ "$$1" = deploy ]; then
+          printf '%s' "$$BRAIN_GATEWAY" | cli env set BRAIN_GATEWAY
+          cli deploy --yes --typecheck disable --codegen disable
+        elif [ "$$1" = invite ]; then
+          cli run workspace:inviteOwner "$$2"
+        elif [ "$$1" = storage ]; then
+          cli run workspace:increaseStorage "$$2"
+        else
+          exit 1
+        fi
+      - admin
+
+volumes:
+  state:
+networks:
+  private:
+    internal: true

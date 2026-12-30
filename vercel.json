@@ -1,0 +1,32 @@
+{
+  "framework": "vite",
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/manage", "destination": "/connection-return.html" },
+    { "source": "/callback", "destination": "/connection-return.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/tos", "destination": "/terms.html" },
+    { "source": "/personal-data", "destination": "/data-deletion.html" },
+    { "source": "/data-deletion", "destination": "/data-deletion.html" },
+    { "source": "/.well-known/oauth-protected-resource", "destination": "/api/index" },
+    { "source": "/.well-known/oauth-protected-resource/mcp", "destination": "/api/index" },
+    { "source": "/.well-known/oauth-protected-resource/mcp/:bot", "destination": "/api/index" },
+    { "source": "/.well-known/oauth-authorization-server", "destination": "/api/index" },
+    { "source": "/mcp", "destination": "/api/index" },
+    { "source": "/mcp/:bot", "destination": "/api/index" },
+    { "source": "/api/:path*", "destination": "/api/index" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}

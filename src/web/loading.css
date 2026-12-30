@@ -1,0 +1,296 @@
+:root {
+  color-scheme: light dark;
+  background: light-dark(white, #16171e);
+  --placeholder: light-dark(#edeef4, #2c2e3b);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+.load-failure {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 66dvh;
+  text-align: center;
+  gap: 20px;
+  padding: 32px 16px;
+  overflow-wrap: anywhere;
+}
+.load-failure h2 {
+  font-size: clamp(20px, 2vw, 24px);
+  text-wrap: balance;
+}
+.load-failure p {
+  color: var(--muted);
+  margin: 8px auto 0;
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.load-failure .btn {
+  min-height: 42px;
+  padding-inline: 18px;
+}
+.quick-dialog.load-dialog {
+  width: min(420px, 92vw);
+}
+.load-dialog .load-failure {
+  min-height: 0;
+}
+.daoco-loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+}
+.daoco-loading img {
+  height: min(64px, 22vmin);
+  width: auto;
+}
+.daoco-loading span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.loading-lines {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.daoco-loading .loading-lines {
+  width: min(210px, 54vw);
+  justify-items: center;
+}
+:is(.loading-rail, .page-loading, .loading-lines) i {
+  display: block;
+  height: 11px;
+  border-radius: 7px;
+  background: var(--placeholder);
+}
+.loading-lines i {
+  width: 100%;
+}
+.loading-lines i:first-child {
+  width: 55%;
+}
+.loading-lines i:last-child {
+  width: 77%;
+}
+.daoco-loading .loading-lines i {
+  height: 9px;
+}
+.loading-rail {
+  gap: 24px;
+}
+.loading-rail i {
+  width: 58%;
+  flex-shrink: 0;
+  margin-inline: 10px;
+}
+.loading-rail i:first-child {
+  height: 20px;
+  margin-block: 20px 0;
+  width: 48%;
+}
+.loading-rail i:nth-child(2) {
+  height: 38px;
+  width: 90%;
+}
+.loading-rail i:nth-child(3n) {
+  width: 72%;
+}
+.page-loading {
+  container-type: inline-size;
+}
+.page-loading[data-page='swipe'],
+.page-loading[data-page='playbook'] {
+  max-width: 820px;
+  margin: 20px auto;
+}
+.page-loading[data-page='swipe'] {
+  padding: 20px;
+}
+.loading-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.loading-tools span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  flex: 1;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 520;
+}
+.loading-tools i {
+  width: min(25%, 130px);
+  height: 40px;
+  border-radius: 9px;
+}
+[data-page='playbooks'] .loading-tools span {
+  padding-inline: 12px;
+  border-radius: 9px;
+  background: var(--soft);
+}
+[data-page='playbooks'] .loading-tools i:last-child {
+  width: min(25%, 156px);
+}
+[data-page='playbooks'] .loading-tools i:first-of-type {
+  width: 270px;
+}
+[data-layout='list'] .loading-body {
+  display: grid;
+}
+[data-layout='list'] .loading-body > i {
+  margin-block: 9px 10px;
+  width: 116px;
+}
+.loading-rows {
+  display: grid;
+  gap: 4px;
+}
+.loading-rows > div {
+  display: grid;
+  align-items: center;
+  align-content: center;
+  gap: 11px;
+  min-height: 67.5px;
+}
+.loading-rows i:first-child {
+  width: min(62%, 220px);
+  height: 14px;
+}
+.loading-rows i + i {
+  width: min(92%, 490px);
+}
+.loading-rows > div:nth-child(even) i + i {
+  width: min(74%, 390px);
+}
+.loading-rows > div:nth-child(3n) i:first-child {
+  width: 37%;
+}
+[data-page='playbooks'] .loading-rows > div {
+  grid-template-columns: 1fr auto;
+}
+[data-page='playbooks'] .loading-rows > div::after {
+  content: '';
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  width: 74px;
+  height: 26px;
+  background: var(--placeholder);
+  border-radius: 7px;
+}
+[data-layout='split'] .loading-body {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 5%;
+}
+.page-loading .loading-lines {
+  padding-top: 16px;
+}
+.page-loading .loading-lines i:first-child {
+  height: 23px;
+  margin-bottom: 14px;
+}
+.page-loading .loading-lines i:nth-child(4) {
+  width: 90%;
+}
+[data-layout='grid'] .loading-rows {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 45%), 1fr));
+  gap: 22px 16px;
+}
+[data-layout='grid'] .loading-rows > div::before {
+  content: '';
+  height: 145px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+[data-layout='calendar'] .loading-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+[data-layout='calendar'] .loading-body i {
+  height: clamp(52px, 11cqw, 110px);
+  background: var(--soft);
+}
+[data-layout='map'] .loading-body {
+  border-radius: 18px;
+  background:
+    radial-gradient(circle, var(--placeholder) 29px, transparent 30px),
+    radial-gradient(circle at 24% 32%, var(--placeholder) 18px, transparent 19px),
+    radial-gradient(circle at 68% 25%, var(--placeholder) 18px, transparent 19px),
+    radial-gradient(circle at 78% 66%, var(--placeholder) 18px, transparent 19px),
+    radial-gradient(circle at 32% 73%, var(--placeholder) 18px, transparent 19px),
+    radial-gradient(circle, var(--placeholder) 1px, transparent 1.2px) 0 0 / 22px 22px var(--soft);
+  height: clamp(510px, calc(100svh - 102px - var(--navbar)), 990px);
+}
+@media (max-width: 800px) {
+  [data-page='playbooks'] .loading-tools span {
+    min-height: 42px;
+  }
+}
+@container (max-width: 680px) {
+  .loading-tools {
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  [data-page='playbooks'] .loading-tools i:first-of-type {
+    order: 3;
+    flex: 1 0 100%;
+    height: 44px;
+  }
+  [data-layout='split'] .loading-body {
+    display: block;
+  }
+  [data-layout='split'] .loading-lines {
+    display: none;
+  }
+}
+@container (max-width: 640px) {
+  [data-page='playbooks'] .loading-rows > div {
+    min-height: 74px;
+  }
+  [data-page='playbooks'] .loading-rows > div::after {
+    grid-row: 1;
+  }
+  [data-page='playbooks'] .loading-rows i + i {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 440px) {
+  [data-page='playbooks'] .loading-rows > div {
+    min-height: 93px;
+  }
+  [data-page='playbooks'] .loading-rows > div::before {
+    content: '';
+    grid-row: 3;
+    width: 45%;
+    height: 11px;
+    border-radius: 7px;
+    background: var(--placeholder);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daoco-loading img,
+  .loading-tools img {
+    animation: loading-pulse 1.8s 0.3s ease-in-out infinite;
+  }
+}
+@keyframes loading-pulse {
+  50% {
+    opacity: 0.58;
+  }
+}

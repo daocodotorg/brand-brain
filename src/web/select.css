@@ -1,0 +1,89 @@
+/* Keep native selection, form submission, typeahead and mobile picker behavior. */
+select:not([multiple], [size]),
+.bb-form select:not([multiple], [size]) {
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  border: 0;
+  border-radius: 9px;
+  padding-right: 38px;
+  background: var(--soft)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6.25 4 3.5 4-3.5' fill='none' stroke='%23666979' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    right 12px center no-repeat;
+}
+select:not([multiple], [size]):enabled:hover {
+  background-color: light-dark(#eeeff6, #28293a);
+}
+select:not([multiple], [size]):disabled {
+  cursor: default;
+  color: var(--muted);
+}
+select:not([multiple], [size]):focus {
+  outline: none;
+  background-color: light-dark(#eeedfb, #28293a);
+}
+select:not([multiple], [size]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@supports (appearance: base-select) {
+  select:not([multiple], [size]),
+  .bb-form select:not([multiple], [size]),
+  select:not([multiple], [size])::picker(select) {
+    appearance: base-select;
+  }
+  /* Base-select lays out the selected text as a flex item. Match the centered chevron. */
+  select:not([multiple], [size]) {
+    align-items: center;
+  }
+  select::picker-icon {
+    display: none;
+  }
+  select::picker(select) {
+    padding: 5px;
+    margin-block: 5px;
+    max-height: min(340px, 45dvh);
+    max-width: calc(100vw - 20px);
+    border: none;
+    border-radius: 13px;
+    box-shadow:
+      0 5px 30px #18143920,
+      0 2px 6px #18143912;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 460;
+    overscroll-behavior: contain;
+  }
+  select option {
+    padding: 9px 11px;
+    border-radius: 8px;
+    gap: 12px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--accent);
+  }
+  select option:checked {
+    color: var(--accent);
+    background: light-dark(#f1f0ff, #302c50);
+    font-weight: 560;
+  }
+  select option:enabled:is(:hover, :focus-visible) {
+    background: light-dark(#ebeaf8, #28293a);
+  }
+  select option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}
+@media (forced-colors: active) {
+  select:not([multiple], [size]) {
+    appearance: auto;
+    background-image: none;
+    border: 1px solid ButtonText;
+  }
+}

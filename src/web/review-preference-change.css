@@ -1,0 +1,25 @@
+.review-change {
+  max-width: 540px;
+  overflow-wrap: anywhere;
+  gap: 18px;
+}
+.review-change-choices {
+  display: grid;
+  grid-template-columns: fit-content(44%) auto minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 20px);
+  align-items: center;
+  font-size: 15px;
+}
+.review-change-choices strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+.review-change-stacked {
+  grid-template-columns: minmax(0, 1fr);
+  white-space: pre-line;
+  line-height: 1.6;
+  gap: 10px;
+}
+.review-change-stacked > svg {
+  transform: rotate(90deg);
+}

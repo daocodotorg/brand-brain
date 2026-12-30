@@ -1,0 +1,98 @@
+.storage-usage {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.storage-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.storage-usage span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.storage-usage {
+  padding-top: 8px;
+}
+.storage-usage meter {
+  --fill: var(--brand);
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+  height: 6px;
+  appearance: none;
+  border-radius: 8px;
+  background: var(--line);
+  border: none;
+}
+.storage-usage meter[data-warning='near'] {
+  --fill: light-dark(#a66111, #ffd080);
+}
+.storage-usage meter[data-warning='full'] {
+  --fill: var(--danger);
+}
+.storage-usage meter::-webkit-meter-bar {
+  background: var(--line);
+  height: 6px;
+  border: none;
+  border-radius: 8px;
+}
+.storage-usage meter::-webkit-meter-optimum-value {
+  background: var(--fill);
+  border-radius: 8px;
+}
+.storage-usage meter::-moz-meter-bar {
+  background: var(--fill);
+  border-radius: 8px;
+}
+.storage-usage meter[data-warning] + small {
+  color: var(--ink);
+  font-weight: 550;
+}
+.storage-host summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-block: 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 550;
+}
+.storage-host summary::-webkit-details-marker {
+  display: none;
+}
+.storage-host summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.storage-host details[open] svg {
+  transform: rotate(180deg);
+}
+.storage-host details small {
+  color: var(--ink);
+  font-weight: 550;
+}
+.storage-host ol {
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.storage-host li + li {
+  margin-top: 4px;
+}
+.storage-host code {
+  color: var(--ink);
+  user-select: all;
+}
+.storage-instruction {
+  display: block;
+  margin-top: 5px;
+}

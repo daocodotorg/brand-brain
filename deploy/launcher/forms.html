@@ -1,0 +1,114 @@
+<h1>Host Brand Brain</h1>
+<p>
+  Choose where your workspace and files will live. Each option runs a standalone installation under your
+  control.
+</p>
+
+<details name="provider">
+  <summary>
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M6 3h12a3 3 0 0 1 3 3v10H3V6a3 3 0 0 1 3-3ZM3 10h18M12 3v7M7 16l-3 5m13-5 3 5M6 19h12" />
+    </svg>
+    <span>Railway<small>New cloud project with Postgres and a private bucket</small></span>
+  </summary>
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="provider" value="railway" />
+    <p>
+      Run <code>railway login</code> first. This deploys the last Git commit from this checkout. Find your
+      setup code in the app’s private <code>SETUP_TOKEN</code> variable.
+    </p>
+    <div class="row">
+      <label>Workspace ID<input name="workspace" required pattern="[A-Za-z0-9_\-]+" maxlength="100" /></label>
+      <label
+        >Bucket region
+        <select name="region">
+          <option value="iad">US East</option>
+          <option value="sjc">US West</option>
+          <option value="ams">EU West</option>
+          <option value="sin">Asia Pacific</option>
+        </select>
+      </label>
+    </div>
+    <small>Railway charges apply. The bucket region is permanent.</small>
+    <button>Create paid Railway project</button>
+  </form>
+</details>
+
+<details name="provider">
+  <summary>
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M6 19a5 5 0 0 1-.8-9.9 7 7 0 0 1 13.6 1 4.5 4.5 0 0 1-.3 8.9ZM8 15h8" />
+    </svg>
+    <span>Cloudflare Tunnel<small>Publish from this Docker host without opening ports</small></span>
+  </summary>
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="provider" value="cloudflare" />
+    <p>
+      Use an unused hostname in your Cloudflare zone. Save a temporary token with Tunnel Edit and DNS Edit in
+      <code>~/cloudflare-api-token</code> (mode 0600). Revoke it after launch.
+    </p>
+    <label
+      >Hostname<input
+        name="host"
+        placeholder="brain.example.org"
+        required
+        maxlength="253"
+        autocapitalize="off"
+        spellcheck="false"
+    /></label>
+    <div class="row">
+      <label>Account ID<input name="account" required pattern="[a-fA-F0-9]{32}" maxlength="32" /></label>
+      <label>Zone ID<input name="zone" required pattern="[a-fA-F0-9]{32}" maxlength="32" /></label>
+    </div>
+    <small
+      >Creates a tunnel and DNS record. Anyone can reach the sign-in page for this installation, including an
+      existing workspace.</small
+    >
+    <button>Create tunnel and publish</button>
+  </form>
+</details>
+
+<details name="provider">
+  <summary>
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="7" rx="2" />
+      <rect x="3" y="14" width="18" height="7" rx="2" />
+      <path d="M7 6.5h1M7 17.5h1" />
+    </svg>
+    <span>Docker on this server<small>Run the full stack on a Linux host with automatic HTTPS</small></span>
+  </summary>
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="provider" value="docker" />
+    <p>
+      Install Docker Compose and point your hostname at this server. Allow inbound traffic on ports 80 and 443
+      for Caddy.
+    </p>
+    <label
+      >Hostname<input
+        name="host"
+        placeholder="brain.example.org"
+        maxlength="253"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+    /></label>
+    <small
+      >Publishes this Compose project on the internet, including any existing workspace behind sign-in. Data
+      stays on this server.</small
+    >
+    <button>Start Docker and publish</button>
+  </form>
+</details>
+
+<a
+  class="render"
+  href="https://render.com/deploy?repo=https://github.com/daocodotorg/brand-brain"
+  target="_blank"
+  rel="noreferrer noopener"
+>
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5" />
+  </svg>
+  <span>Render<small>Review a paid Blueprint on Render in a new tab</small></span>
+</a>
+<footer>This private link expires after 10 minutes or one local launch.</footer>

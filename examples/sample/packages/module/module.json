@@ -1,0 +1,16 @@
+{
+  "id": "sample",
+  "name": "Sample",
+  "version": "0.1.0",
+  "sdkVersion": 1,
+  "navigation": [{ "path": "sample", "label": "Sample" }],
+  "tools": [
+    {
+      "name": "sample_summary",
+      "description": "Show the current brand name in Sample.",
+      "operation": "summary"
+    }
+  ],
+  "capabilities": ["brand.read"],
+  "ui": "web/Sample.tsx"
+}

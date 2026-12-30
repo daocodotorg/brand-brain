@@ -1,0 +1,170 @@
+.quick-dialog.ask-dialog {
+  width: min(640px, 94vw);
+  margin: auto;
+}
+.ask-dialog > .muted {
+  padding: 22px;
+}
+.context-composer {
+  position: relative;
+  padding: 18px;
+  border-radius: inherit;
+}
+.context-drop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  color: var(--accent);
+  font-weight: 550;
+  background: color-mix(in srgb, var(--brand) 8%, var(--paper));
+  outline: 2px dashed var(--accent);
+  outline-offset: -8px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ask-dialog .context-composer textarea {
+  display: block;
+  background: transparent;
+  width: 100%;
+  padding: 4px 5px;
+  border: 0;
+  resize: none;
+  min-height: 90px;
+  max-height: 40dvh;
+  field-sizing: content;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.ask-dialog .context-composer textarea:focus {
+  outline: 0;
+  box-shadow: none;
+}
+.context-composer textarea::placeholder {
+  color: var(--muted);
+}
+.context-tools,
+.context-queued {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.context-tools {
+  margin-top: 12px;
+}
+.context-wait {
+  flex: 1 0 min(210px, 100%);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  min-height: 40px;
+  text-decoration: none;
+  font-size: 13px;
+}
+.context-wait strong {
+  color: var(--ink);
+}
+.context-wait span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 550;
+}
+.context-wait small {
+  flex-basis: 100%;
+}
+.context-wait:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.context-tools .context-add {
+  width: 40px;
+  min-height: 40px;
+  justify-content: center;
+  padding: 0;
+  border-radius: 9px;
+}
+.context-tools .context-add:hover {
+  background: var(--soft);
+  text-decoration: none;
+}
+.context-target {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+.context-target svg {
+  position: absolute;
+  left: 9px;
+  color: var(--accent);
+  pointer-events: none;
+}
+.context-target select:not([multiple], [size]) {
+  max-width: min(100%, 255px);
+  padding-left: 33px;
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 540;
+}
+.context-composer > .bb-error {
+  margin-top: 12px;
+}
+.context-queued {
+  margin-top: 16px;
+  color: var(--accent);
+}
+.context-queued > div {
+  min-width: 0;
+  flex: 1;
+}
+.context-queued p {
+  color: var(--muted);
+  font-size: 0.93rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.context-queued .bb-text {
+  margin-left: auto;
+}
+@container (max-width: 520px) {
+  .context-composer {
+    padding: 12px;
+  }
+  .context-target,
+  .context-wait {
+    flex-basis: 100%;
+  }
+  .context-target select:not([multiple], [size]) {
+    max-width: 100%;
+    width: 100%;
+    font-size: 16px;
+    min-height: 42px;
+  }
+  .context-tools .btn {
+    margin-left: auto;
+    padding: 9px 12px;
+    min-height: 42px;
+  }
+  .context-tools .context-add {
+    min-height: 42px;
+  }
+  .context-queued {
+    align-items: start;
+  }
+  .context-queued div {
+    flex: 1 0 calc(100% - 32px);
+  }
+  .context-queued .bb-text {
+    margin-left: 28px;
+  }
+}

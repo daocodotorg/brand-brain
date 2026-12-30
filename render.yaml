@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Paid, single-region installation. Review cost, capacity and the selected revision before deploying.
+databases:
+  - name: brain-db
+    region: oregon
+    plan: 0.1c-256mb
+    diskSizeGB: 1
+    postgresMajorVersion: "17"
+    ipAllowList: []
+
+services:
+  - name: brain-files
+    type: pserv
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    dockerfilePath: ./deploy/render/Dockerfile.storage
+    disk:
+      name: brain-objects
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: PORT
+        value: "9000"
+      - key: MINIO_BROWSER
+        value: "off"
+      - key: MINIO_ROOT_USER
+        value: brain-storage
+      - key: MINIO_ROOT_PASSWORD
+        generateValue: true
+
+  - name: daoco-brain
+    type: web
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    dockerCommand: sh scripts/start-render.sh
+    healthCheckPath: /health
+    envVars:
+      # Leave headroom on the shared 5 GB disk. Raise only after adding capacity.
+      - key: BRAIN_STORAGE_GIB
+        value: "4"
+      - key: SETUP_TOKEN
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: brain-db
+          property: connectionString
+      - key: STORAGE_HOST
+        fromService:
+          name: brain-files
+          type: pserv
+          property: host
+      - key: S3_BUCKET
+        value: brain
+      - key: S3_ACCESS_KEY_ID
+        fromService:
+          name: brain-files
+          type: pserv
+          envVarKey: MINIO_ROOT_USER
+      - key: S3_SECRET_ACCESS_KEY
+        fromService:
+          name: brain-files
+          type: pserv
+          envVarKey: MINIO_ROOT_PASSWORD

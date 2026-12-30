@@ -1,0 +1,372 @@
+/* Record editor */
+.bb-form.md-form .md-title {
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  font-size: 1.6rem;
+  font-weight: 610;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.md-form .md-title::placeholder {
+  color: light-dark(#8b8e9c, #b1b3c5);
+}
+.md-editor {
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.md-editor:has(.md-source:focus, .md-preview:focus-visible) {
+  caret-color: var(--accent);
+}
+.md-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.md-tools,
+.md-modes {
+  display: flex;
+  gap: 2px;
+}
+.md-modes {
+  margin-left: auto;
+}
+.md-bar button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 550;
+}
+.md-modes button {
+  padding: 0 10px;
+}
+.md-bar button:not(:disabled):hover {
+  color: var(--ink);
+}
+.md-tools button:hover {
+  background: var(--paper);
+}
+.md-bar button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.md-bar button:focus-visible {
+  outline-offset: -2px;
+}
+.bb-form.md-form .md-source,
+.md-preview.bb-copy {
+  width: 100%;
+  min-height: 15rem;
+
+  max-height: max(15rem, calc(90dvh - 30rem));
+  margin: 0;
+  padding: 16px 18px;
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+.bb-form.md-form .md-source {
+  display: block;
+  border: 0;
+  border-radius: 0 0 11px 11px;
+  box-shadow: none;
+  background: var(--paper);
+  resize: none;
+  overscroll-behavior: auto;
+}
+/* The surrounding editor shows the focus ring. */
+.bb-form.md-form .md-source:focus-visible {
+  outline: 0;
+}
+.bb-form.md-form .md-source[hidden] {
+  display: none;
+}
+.md-preview {
+  overflow-y: auto;
+  outline: 0;
+  border-radius: 0 0 11px 11px;
+}
+.md-preview .record-body > * + * {
+  margin-top: 0.8em;
+}
+.md-preview .record-body > .record-heading + * {
+  margin-top: 0.35em;
+}
+.md-preview .record-heading {
+  font-size: 1.12em;
+}
+@container (max-width: 550px) {
+  .md-tools {
+    width: 100%;
+  }
+  .md-tools button {
+    flex: 1;
+    min-width: 0;
+  }
+  .md-bar button {
+    height: 40px;
+  }
+}
+@media (max-width: 520px) {
+  .bb-form.md-form .md-source {
+    font-size: 16px;
+  }
+  .bb-form.md-form .md-source,
+  .md-preview.bb-copy {
+    max-height: 45dvh;
+  }
+}
+
+.document-editor .bb-form.md-form :is(.md-title, .md-source):focus-visible {
+  outline: none;
+  caret-color: var(--accent);
+}
+.md-editor:focus-within .md-bar {
+  background: light-dark(#f0effc, #201f30);
+}
+.document-editor .bb-form.md-form .md-source {
+  background: var(--paper);
+  padding-inline: 2px;
+  box-shadow: none;
+}
+
+.document-editor .md-form {
+  margin-top: 0;
+}
+.record-command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  position: sticky;
+  top: calc(var(--navbar) + var(--tabs-height, 60px));
+  z-index: 4;
+  gap: 6px 16px;
+  background: var(--paper);
+  padding-block: 6px 10px;
+}
+.record-command > .bb-error {
+  flex-basis: 100%;
+}
+.record-command > .muted {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.record-command .bb-actions {
+  margin-left: auto;
+  gap: 6px;
+}
+.record-command .btn:not(.primary) {
+  border-color: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+.record-fields {
+  display: grid;
+  grid-template-columns: minmax(150px, 28%) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px 14px;
+}
+.record-fields > div {
+  min-width: 0;
+}
+.record-tools,
+.tag-field,
+.tag-field button,
+.tag-options button,
+.record-tools button,
+.section-new button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.record-tools {
+  margin-top: calc(1.25rem + 5px);
+  flex-wrap: wrap;
+}
+.record-fields label {
+  line-height: 1.25rem;
+  font-size: 13px;
+}
+.record-tools button,
+.section-new button {
+  padding: 8px;
+  min-height: 38px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 520;
+}
+.record-tools button:hover,
+.section-new button:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+.record-tools button[data-set='true'] {
+  color: var(--accent);
+}
+.record-tools button[aria-expanded='true'] {
+  background: light-dark(#efeeff, #302c50);
+  color: var(--accent);
+}
+.tag-field {
+  flex-wrap: wrap;
+  margin-top: 5px;
+  cursor: text;
+  min-height: 40px;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 5px 8px;
+  gap: 4px;
+}
+.record-tags,
+.section-new {
+  position: relative;
+}
+.record-fields .section-new button {
+  position: absolute;
+  right: 2px;
+  top: 1px;
+}
+.document-editor .record-fields :is(.section-new input, select) {
+  height: 40px;
+  padding-block: 7px;
+  padding-right: 34px;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.document-editor .record-tags .tag-field input {
+  min-width: 0;
+  flex: 1 1 105px;
+  margin: 0;
+  padding: 3px;
+  width: auto;
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+.tag-field button {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 7px;
+  max-width: 100%;
+  border-radius: 6px;
+  background: light-dark(#e7e5ff, #3c3665);
+  color: var(--accent);
+}
+.tag-field button:hover {
+  background: light-dark(#dddaff, #3c3665);
+}
+.tag-field button span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tag-options {
+  position: absolute;
+  inset: calc(100% + 5px) 0 auto;
+  z-index: 3;
+  background: var(--paper);
+  padding: 5px;
+  max-height: min(240px, 32dvh);
+  overflow: auto;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 28px #1819351c;
+  border-radius: 12px;
+}
+.tag-options button {
+  text-align: left;
+  font-size: 14px;
+  padding: 9px;
+  border-radius: 7px;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.tag-options button:hover,
+.tag-options button[aria-selected='true'] {
+  color: var(--accent);
+  background: light-dark(#f0efff, #302c50);
+}
+.document-editor .bb-form :is(.record-fields select, .section-new input, .record-options input):focus-visible,
+.tag-field:focus-within {
+  outline: none;
+  box-shadow:
+    0 0 0 1.5px var(--brand),
+    0 0 0 4px #6a5cfe14;
+}
+.record-options {
+  padding-block: 14px;
+}
+.record-schedule {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.record-schedule label {
+  min-width: 0;
+}
+.record-schedule > :is(div, span) {
+  grid-column: 1/-1;
+}
+.record-dates {
+  text-align: left;
+  justify-self: start;
+}
+.field-error {
+  display: block;
+  color: light-dark(#a6322a, #ffacac);
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+.document-editor .md-form :is(input, textarea, select) {
+  scroll-margin-block: calc(var(--navbar) + 130px) 12px;
+}
+@container (max-width: 680px) {
+  .record-fields {
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 1.3fr);
+    gap: 6px 12px;
+  }
+  .record-tools {
+    margin-top: 0;
+    grid-column: 1/-1;
+  }
+  .record-tools button {
+    min-height: 34px;
+  }
+}
+@container (max-width: 450px) {
+  .record-fields,
+  .record-schedule {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record-command > .muted {
+    display: none;
+  }
+  .document-editor .record-fields :is(.section-new input, select),
+  .document-editor .record-tags .tag-field input,
+  .document-editor .record-options input {
+    font-size: 16px;
+  }
+  .record-command .btn {
+    padding-inline: 9px;
+  }
+  .record-command {
+    gap: 4px;
+  }
+}
