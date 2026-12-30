@@ -2,13 +2,11 @@ name: Brand Brain
 on: [push, pull_request]
 permissions:
   contents: read
-# For runner outages, CI_UBUNTU_SHA can select an exact main revision.
 # Keep untrusted fork builds and Dependabot on GitHub-hosted runners.
 jobs:
   checks:
     runs-on: >-
-      ${{ ((github.ref == 'refs/heads/main' && vars.CI_UBUNTU_SHA == github.sha) ||
-          github.event.repository.fork || github.actor == 'dependabot[bot]' ||
+      ${{ (github.event.repository.fork || github.actor == 'dependabot[bot]' ||
           (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
           && 'ubuntu-24.04' || 'blacksmith-4vcpu-ubuntu-2404' }}
     timeout-minutes: 35
@@ -56,8 +54,7 @@ jobs:
           if-no-files-found: error
   convex:
     runs-on: >-
-      ${{ ((github.ref == 'refs/heads/main' && vars.CI_UBUNTU_SHA == github.sha) ||
-          github.event.repository.fork || github.actor == 'dependabot[bot]' ||
+      ${{ (github.event.repository.fork || github.actor == 'dependabot[bot]' ||
           (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
           && 'ubuntu-24.04' || 'blacksmith-4vcpu-ubuntu-2404' }}
     timeout-minutes: 15
@@ -73,8 +70,7 @@ jobs:
     needs: checks
     permissions: {}
     runs-on: >-
-      ${{ ((github.ref == 'refs/heads/main' && vars.CI_UBUNTU_SHA == github.sha) ||
-          github.event.repository.fork || github.actor == 'dependabot[bot]' ||
+      ${{ (github.event.repository.fork || github.actor == 'dependabot[bot]' ||
           (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
           && 'ubuntu-24.04' || 'blacksmith-4vcpu-ubuntu-2404' }}
     timeout-minutes: 25
@@ -116,8 +112,7 @@ jobs:
     needs: [recover, convex]
     permissions: {}
     runs-on: >-
-      ${{ ((github.ref == 'refs/heads/main' && vars.CI_UBUNTU_SHA == github.sha) ||
-          github.event.repository.fork || github.actor == 'dependabot[bot]' ||
+      ${{ (github.event.repository.fork || github.actor == 'dependabot[bot]' ||
           (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
           && 'ubuntu-24.04' || 'blacksmith-4vcpu-ubuntu-2404' }}
     timeout-minutes: 5
